@@ -129,7 +129,12 @@ class MainActivity : Activity() {
                 FFmpeg.getInstance().init(application)
                 ready = true
                 runOnUiThread { status.text = "جاهز ✅" }
-                try { YoutubeDL.getInstance().updateYoutubeDL(applicationContext) } catch (_: Exception) {}
+                try {
+                    val r = YoutubeDL.getInstance().updateYoutubeDL(applicationContext, YoutubeDL.UpdateChannel.NIGHTLY)
+                    runOnUiThread { status.text = "جاهز ✅ (تحديث المحرك: $r)" }
+                } catch (e: Exception) {
+                    runOnUiThread { status.text = "جاهز ✅ (فشل تحديث المحرك: ${e.message})" }
+                }
             } catch (e: Exception) {
                 runOnUiThread { status.text = "خطأ في التجهيز: ${e.message}" }
             }
